@@ -8,13 +8,13 @@
 @media (prefers-color-scheme: light) {
   :root {
     --background: #ededed;
-    --foreground: 262.5deg 7.48% 41.96%;
+    --foreground: #ecfeff;
   }
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: rgb(17, 22, 29) !important;
-    --foreground: #999caa !important;
+    --background: #1e1a4d !important;
+    --foreground: #ecfeff !important;
   }
   body {
     background: black !important;
@@ -36,15 +36,15 @@
     border-color: var(--primary-color);
   }
   a {
-    color: hsl(var(--foreground)) !important;
+    color: #ecfeff !important;
   }
 }
 :root {
   --background: #ededed;
-  --foreground: 262.5deg 7.48% 41.96%;
+  --foreground: #ecfeff;
   --links: 262.5deg 7.48% 26;
   --primary-color: oklch(66.6% 0.179 58.318);
-  --text-color: 262.5deg 7.48% 41.96%;
+  --text-color: #ecfeff;
   --font-montserrat: "Montserrat", sans-serif;
   --font-poppins: "Poppins", sans-serif;
   --muted-background: 240 3.8% 46.1%;
@@ -107,7 +107,7 @@ body {
 }
 
 body {
-  color: hsl(var(--foreground));
+  color: #ecfeff;
   font-family: var(--font-poppins);
   background-size: contain;
   position: relative;
@@ -118,7 +118,7 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  background: white;
+  background: var(--overlay-bg);
   opacity: 0.5;
   pointer-events: none;
   -webkit-user-select: none;
@@ -141,7 +141,7 @@ body::before {
 }
 
 #LoadingScreen p {
-  color: hsl(var(--foreground));
+  color: #ecfeff;
 }
 
 a {
@@ -266,7 +266,7 @@ main #Hero .lower-zip button.useZip {
 main #Hero .lower-zip button.useLocation {
   right: 4px;
   width: 38px;
-  outline: 2px solid white;
+  outline: 2px solid var(--frosted-card-border);
   z-index: 9;
 }
 main #Hero .lower-zip input {
@@ -290,15 +290,15 @@ main #Hero .lower-zip input::placeholder {
 
 /* Frosted Card */
 .frosted-card {
-  background-color: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgb(255, 255, 255);
+  background-color: var(--frosted-card-bg);
+  border: 1px solid var(--frosted-card-border);
   border-radius: 10px;
   padding: 15px;
   margin-bottom: 0.6rem;
   position: relative;
   backdrop-filter: var(--blur-md);
   -webkit-backdrop-filter: var(--blur-md);
-  text-shadow: 1px 1px 0px white;
+  text-shadow: var(--frosted-card-text-shadow);
 }
 .frosted-card.selected-store {
   border-color: var(--primary-color);
@@ -373,7 +373,7 @@ button.glass-btn::before {
 .store-address.pill,
 .event-location.pill {
   position: absolute;
-  background: rgba(247, 247, 247, 0.3803921569);
+  background: var(--pill-bg);
   border-radius: 50px;
   box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.24);
   padding: 4px 20px;

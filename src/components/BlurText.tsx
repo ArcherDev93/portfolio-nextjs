@@ -15,6 +15,19 @@ type BlurTextProps = {
 	easing?: (t: number) => number;
 	onAnimationComplete?: () => void;
 	stepDuration?: number;
+	/**
+	 * If true, text will be rendered using background-clip:text with the provided gradient (or a default nebula gradient).
+	 */
+	clip?: boolean;
+	/**
+	 * CSS gradient string to use when `clip` is true. Example: "linear-gradient(90deg, #7f00ff, #00d4ff)".
+	 */
+	gradient?: string;
+	/**
+	 * Whether to apply clipping per word or on the whole sentence/paragraph.
+	 * 'sentence' (default) applies the gradient to the whole paragraph; 'word' applies per-word clipping.
+	 */
+	clipMode?: "sentence" | "word";
 };
 
 const buildKeyframes = (
@@ -43,6 +56,9 @@ const BlurText: React.FC<BlurTextProps> = ({
 	easing = (t) => t,
 	onAnimationComplete,
 	stepDuration = 0.35,
+	clip = false,
+	gradient,
+	clipMode = "sentence",
 }) => {
 	const elements = animateBy === "words" ? text.split(" ") : text.split("");
 	const [inView, setInView] = useState(false);
@@ -92,8 +108,22 @@ const BlurText: React.FC<BlurTextProps> = ({
 		stepCount === 1 ? 0 : i / (stepCount - 1)
 	);
 
+	// If clip is enabled and clipMode is 'sentence', apply the gradient to the parent paragraph so the
+	// entire sentence is filled by the same radial/linear gradient instead of per-word gradients.
+	const parentClipStyles: React.CSSProperties =
+		clip && clipMode === "sentence"
+			? {
+					background: gradient
+						? gradient
+						: "radial-gradient(circle, #8b5cf6 0%, #06b6d4 50%, #ff6bcb 100%)",
+					WebkitBackgroundClip: "text",
+					backgroundClip: "text",
+					color: "transparent",
+			  }
+			: {};
+
 	return (
-		<p ref={ref} className={`blur-text ${className} flex flex-wrap`}>
+		<p ref={ref} style={parentClipStyles} className={`blur-text ${className} flex flex-wrap`}>
 			{elements.map((segment, index) => {
 				const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
 
@@ -114,6 +144,19 @@ const BlurText: React.FC<BlurTextProps> = ({
 						style={{
 							display: "inline-block",
 							willChange: "transform, filter, opacity",
+							// If clip is enabled and clipMode is 'word', apply per-word clipping; otherwise rely on parent styles.
+							...(clip && clipMode === "word"
+								? {
+										background: gradient
+											? gradient
+											: "radial-gradient(circle, #8b5cf6 0%, #06b6d4 50%, #ff6bcb 100%)",
+										WebkitBackgroundClip: "text",
+										backgroundClip: "text",
+										color: "transparent",
+										backgroundSize: "cover",
+										backgroundPosition: "center",
+								  }
+								: {}),
 						}}
 					>
 						{segment === " " ? "\u00A0" : segment}

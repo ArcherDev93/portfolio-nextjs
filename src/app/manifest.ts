@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		short_name: "portfolio-nextjs",
 		start_url: "/",
 		display: "standalone",
-		background_color: "#ffffff",
+		background_color: "#11161d",
 		theme_color: "#d97706",
 		description: "A modern portfolio built with Next.js.",
 		icons: [

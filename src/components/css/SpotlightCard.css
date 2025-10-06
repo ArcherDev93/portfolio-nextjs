@@ -1,8 +1,8 @@
 .card-spotlight {
 	position: relative;
 	border-radius: 1.5rem;
-	border: 1px solid #e5e7eb;
-	background-color: #f3f4f6;
+	border: 1px solid var(--frosted-card-border, #e5e7eb);
+	background-color: var(--frosted-card-bg, #f3f4f6);
 	padding: 2rem;
 	overflow: hidden;
 	--mouse-x: 50%;
@@ -13,7 +13,7 @@ footer .card-spotlight {
 	border-radius: unset;
 	border-top-left-radius: 10px;
 	border-top-right-radius: 10px;
-	border: 1px solid white;
+	border: 1px solid var(--frosted-card-border, white);
 	padding-bottom: 80px;
 }
 .SpotlightCard {

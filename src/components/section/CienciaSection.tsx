@@ -70,7 +70,7 @@ export function Ciencia() {
 		},
 	];
 	return (
-		<section className="relative bg-white py-10 lg:py-20 h-auto" id="Ciencia">
+		<section className="relative bg-surface py-10 lg:py-20 h-auto" id="Ciencia">
 			<div className="container mx-auto  px-4 h-full">
 				<div className="w-full text-center mx-auto flex flex-col items-center justify-center">
 					<BlurText
